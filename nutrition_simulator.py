@@ -7,7 +7,7 @@
 Формулы:
 - BMR: Миффлин–Сан Жеор
 - TDEE: BMR × коэффициент активности
-- Макронутриенты: процентное распределение по цели
+- Макронутриенты: г/кг массы тела + углеводы по остатку
 - Прогноз веса: линейный и экспоненциальный модели
 """
 
@@ -19,7 +19,6 @@ from matplotlib.figure import Figure
 import numpy as np
 from datetime import datetime, timedelta
 
-# Тема
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
@@ -32,7 +31,6 @@ class NutritionSimulator(ctk.CTk):
         self.geometry("1100x750")
         self.minsize(1000, 700)
 
-        # Данные
         self.bmr = 0.0
         self.tdee = 0.0
         self.target_calories = 0.0
@@ -43,7 +41,6 @@ class NutritionSimulator(ctk.CTk):
         self.create_widgets()
 
     def create_widgets(self):
-        # ========== Левая панель — ввод ==========
         left = ctk.CTkFrame(self, width=340, corner_radius=12)
         left.pack(side="left", fill="y", padx=12, pady=12)
         left.pack_propagate(False)
@@ -53,7 +50,6 @@ class NutritionSimulator(ctk.CTk):
             font=ctk.CTkFont(size=18, weight="bold")
         ).pack(pady=(18, 12))
 
-        # Пол
         ctk.CTkLabel(left, text="Пол:").pack(anchor="w", padx=20)
         self.gender_var = ctk.StringVar(value="Мужской")
         gender_frame = ctk.CTkFrame(left, fg_color="transparent")
@@ -61,41 +57,36 @@ class NutritionSimulator(ctk.CTk):
         ctk.CTkRadioButton(gender_frame, text="Мужской", variable=self.gender_var, value="Мужской").pack(side="left", padx=(0, 15))
         ctk.CTkRadioButton(gender_frame, text="Женский", variable=self.gender_var, value="Женский").pack(side="left")
 
-        # Возраст
         ctk.CTkLabel(left, text="Возраст (лет):").pack(anchor="w", padx=20)
         self.age_entry = ctk.CTkEntry(left, placeholder_text="например 17")
         self.age_entry.pack(fill="x", padx=20, pady=(0, 10))
         self.age_entry.insert(0, "17")
 
-        # Рост
         ctk.CTkLabel(left, text="Рост (см):").pack(anchor="w", padx=20)
         self.height_entry = ctk.CTkEntry(left, placeholder_text="например 175")
         self.height_entry.pack(fill="x", padx=20, pady=(0, 10))
         self.height_entry.insert(0, "175")
 
-        # Вес
         ctk.CTkLabel(left, text="Вес (кг):").pack(anchor="w", padx=20)
         self.weight_entry = ctk.CTkEntry(left, placeholder_text="например 70")
         self.weight_entry.pack(fill="x", padx=20, pady=(0, 10))
         self.weight_entry.insert(0, "70")
 
-        # Активность
         ctk.CTkLabel(left, text="Уровень активности:").pack(anchor="w", padx=20)
-        self.activity_var = ctk.StringVar(value="Умеренная")
+        self.activity_var = ctk.StringVar(value="Умеренная — 3–5 тренировок в зале/нед")
         self.activity_menu = ctk.CTkOptionMenu(
             left,
             values=[
-                "Сидячий образ жизни",
-                "Лёгкая активность",
-                "Умеренная",
-                "Высокая",
-                "Очень высокая"
+                "Сидячий — почти без спорта",
+                "Лёгкая — 1–3 тренировки/нед",
+                "Умеренная — 3–5 тренировок в зале/нед",
+                "Высокая — 6–7 интенсивных тренировок/нед",
+                "Очень высокая — спорт каждый день / 2 раза"
             ],
             variable=self.activity_var
         )
         self.activity_menu.pack(fill="x", padx=20, pady=(0, 10))
 
-        # Цель
         ctk.CTkLabel(left, text="Цель:").pack(anchor="w", padx=20)
         self.goal_var = ctk.StringVar(value="Поддержание")
         self.goal_menu = ctk.CTkOptionMenu(
@@ -105,7 +96,6 @@ class NutritionSimulator(ctk.CTk):
         )
         self.goal_menu.pack(fill="x", padx=20, pady=(0, 15))
 
-        # Кнопка расчёта
         self.calc_btn = ctk.CTkButton(
             left, text="Рассчитать",
             command=self.calculate,
@@ -114,7 +104,6 @@ class NutritionSimulator(ctk.CTk):
         )
         self.calc_btn.pack(fill="x", padx=20, pady=(5, 15))
 
-        # Результаты BMR / TDEE
         self.result_frame = ctk.CTkFrame(left, corner_radius=10)
         self.result_frame.pack(fill="x", padx=15, pady=(0, 10))
 
@@ -128,7 +117,6 @@ class NutritionSimulator(ctk.CTk):
         )
         self.target_label.pack(pady=(2, 10))
 
-        # Макросы
         self.macro_frame = ctk.CTkFrame(left, corner_radius=10)
         self.macro_frame.pack(fill="x", padx=15, pady=(0, 15))
 
@@ -140,11 +128,9 @@ class NutritionSimulator(ctk.CTk):
         self.carbs_label = ctk.CTkLabel(self.macro_frame, text="Углеводы: — г")
         self.carbs_label.pack(pady=(0, 8))
 
-        # ========== Правая панель ==========
         right = ctk.CTkFrame(self, corner_radius=12)
         right.pack(side="right", fill="both", expand=True, padx=(0, 12), pady=12)
 
-        # Вкладки
         self.tabview = ctk.CTkTabview(right, corner_radius=10)
         self.tabview.pack(fill="both", expand=True, padx=10, pady=10)
 
@@ -152,12 +138,10 @@ class NutritionSimulator(ctk.CTk):
         self.tab_forecast = self.tabview.add("Прогноз веса")
         self.tab_info = self.tabview.add("О формулах")
 
-        # --- Вкладка Меню ---
         self.menu_text = ctk.CTkTextbox(self.tab_menu, font=ctk.CTkFont(size=13), wrap="word")
         self.menu_text.pack(fill="both", expand=True, padx=8, pady=8)
         self.menu_text.insert("1.0", "Нажмите «Рассчитать», чтобы получить рекомендации по меню.")
 
-        # --- Вкладка Прогноз ---
         forecast_controls = ctk.CTkFrame(self.tab_forecast, fg_color="transparent")
         forecast_controls.pack(fill="x", padx=8, pady=(8, 4))
 
@@ -179,7 +163,6 @@ class NutritionSimulator(ctk.CTk):
         self.canvas = FigureCanvasTkAgg(self.fig, master=self.canvas_frame)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
-        # --- Вкладка О формулах ---
         info_text = ctk.CTkTextbox(self.tab_info, font=ctk.CTkFont(size=13), wrap="word")
         info_text.pack(fill="both", expand=True, padx=8, pady=8)
         info_text.insert("1.0", self.get_formulas_text())
@@ -200,12 +183,17 @@ class NutritionSimulator(ctk.CTk):
 
    TDEE = BMR × коэффициент активности
 
-   Коэффициенты:
-   • Сидячий образ жизни ........ 1.2
-   • Лёгкая активность ........... 1.375
-   • Умеренная ................... 1.55
-   • Высокая ..................... 1.725
-   • Очень высокая ............... 1.9
+   Коэффициенты активности:
+   • 1.2  Сидячий — почти без спорта, работа за ПК
+   • 1.375 Лёгкая — 1–3 лёгкие тренировки в неделю
+   • 1.55  Умеренная — 3–5 тренировок в зале в неделю
+   • 1.725 Высокая — 6–7 интенсивных тренировок в неделю
+   • 1.9  Очень высокая — спорт каждый день / 2 раза в день / тяжёлый физ. труд
+
+   Как считается меню:
+   Берётся шаблон рациона под выбранную цель
+   и пропорционально масштабируется под ваши
+   целевые калории (КБЖУ тоже масштабируются).
 
 3. Целевые калории
 
@@ -213,15 +201,22 @@ class NutritionSimulator(ctk.CTk):
    • Поддержание:    TDEE
    • Набор веса:     TDEE + 400 ккал
 
-4. Распределение макронутриентов (КБЖУ)
+4. Макронутриенты (БЖУ) — от массы тела
 
-   Белки  = 4 ккал/г
-   Жиры   = 9 ккал/г
-   Углеводы = 4 ккал/г
+   Белки (г/кг веса):
+   • Похудение:   2.0 г × вес
+   • Поддержание: 1.6 г × вес
+   • Набор:       1.8 г × вес
 
-   При снижении:   белки 30%, жиры 25%, углеводы 45%
-   При поддержании: белки 25%, жиры 30%, углеводы 45%
-   При наборе:     белки 25%, жиры 25%, углеводы 50%
+   Жиры (г/кг веса):
+   • Похудение:   0.8 г × вес
+   • Иначе:       1.0 г × вес
+   • Минимум:     0.7 г × вес (если мало углеводов)
+
+   Углеводы — по остатку калорий:
+   У = (целевые_ккал − белки×4 − жиры×9) / 4
+
+   Если углеводов < 50 г → жиры снижаются до 0.7 г/кг
 
 5. Прогноз изменения веса
 
@@ -238,11 +233,11 @@ class NutritionSimulator(ctk.CTk):
 
     def get_activity_multiplier(self):
         mapping = {
-            "Сидячий образ жизни": 1.2,
-            "Лёгкая активность": 1.375,
-            "Умеренная": 1.55,
-            "Высокая": 1.725,
-            "Очень высокая": 1.9
+            "Сидячий — почти без спорта": 1.2,
+            "Лёгкая — 1–3 тренировки/нед": 1.375,
+            "Умеренная — 3–5 тренировок в зале/нед": 1.55,
+            "Высокая — 6–7 интенсивных тренировок/нед": 1.725,
+            "Очень высокая — спорт каждый день / 2 раза": 1.9
         }
         return mapping.get(self.activity_var.get(), 1.55)
 
@@ -253,18 +248,26 @@ class NutritionSimulator(ctk.CTk):
         else:
             return 10 * weight + 6.25 * height - 5 * age - 161
 
-    def get_macros(self, calories, goal):
-        """Процентное распределение макронутриентов"""
+    def get_macros(self, calories, goal, weight):
+        """БЖУ от массы тела + углеводы по остатку калорий"""
         if goal == "Снижение веса":
-            p_ratio, f_ratio, c_ratio = 0.30, 0.25, 0.45
+            protein = 2.0 * weight
+            fat = 0.8 * weight
         elif goal == "Набор веса":
-            p_ratio, f_ratio, c_ratio = 0.25, 0.25, 0.50
-        else:  # Поддержание
-            p_ratio, f_ratio, c_ratio = 0.25, 0.30, 0.45
+            protein = 1.8 * weight
+            fat = 1.0 * weight
+        else:
+            protein = 1.6 * weight
+            fat = 1.0 * weight
 
-        protein = (calories * p_ratio) / 4
-        fat = (calories * f_ratio) / 9
-        carbs = (calories * c_ratio) / 4
+        carbs = (calories - (protein * 4 + fat * 9)) / 4
+
+        if carbs < 50:
+            fat = 0.7 * weight
+            carbs = (calories - (protein * 4 + fat * 9)) / 4
+            if carbs < 0:
+                carbs = 0.0
+
         return protein, fat, carbs
 
     def generate_menu(self, calories, protein, fat, carbs, goal):
@@ -295,11 +298,6 @@ class NutritionSimulator(ctk.CTk):
 
         base = meals.get(goal, meals["Поддержание"])
         total_cal = sum(m[2] for m in base)
-        total_p = sum(m[3] for m in base)
-        total_f = sum(m[4] for m in base)
-        total_c = sum(m[5] for m in base)
-
-        # Масштабируем под целевые калории
         scale = calories / total_cal if total_cal > 0 else 1.0
 
         lines = []
@@ -346,7 +344,6 @@ class NutritionSimulator(ctk.CTk):
             messagebox.showerror("Ошибка ввода", str(e) if "должен" in str(e) else "Проверьте правильность введённых данных")
             return
 
-        # Расчёты
         self.bmr = self.calculate_bmr(weight, height, age, gender)
         multiplier = self.get_activity_multiplier()
         self.tdee = self.bmr * multiplier
@@ -358,13 +355,11 @@ class NutritionSimulator(ctk.CTk):
         else:
             self.target_calories = self.tdee
 
-        # Не даём калориям упасть слишком низко
         min_cal = 1200 if gender == "Женский" else 1500
         self.target_calories = max(self.target_calories, min_cal)
 
-        self.protein_g, self.fat_g, self.carbs_g = self.get_macros(self.target_calories, goal)
+        self.protein_g, self.fat_g, self.carbs_g = self.get_macros(self.target_calories, goal, weight)
 
-        # Обновляем интерфейс
         self.bmr_label.configure(text=f"BMR: {self.bmr:.0f} ккал")
         self.tdee_label.configure(text=f"TDEE: {self.tdee:.0f} ккал")
         self.target_label.configure(text=f"Целевые калории: {self.target_calories:.0f} ккал")
@@ -373,12 +368,10 @@ class NutritionSimulator(ctk.CTk):
         self.fat_label.configure(text=f"Жиры: {self.fat_g:.0f} г  ({self.fat_g*9/self.target_calories*100:.0f}%)")
         self.carbs_label.configure(text=f"Углеводы: {self.carbs_g:.0f} г  ({self.carbs_g*4/self.target_calories*100:.0f}%)")
 
-        # Меню
         menu = self.generate_menu(self.target_calories, self.protein_g, self.fat_g, self.carbs_g, goal)
         self.menu_text.delete("1.0", "end")
         self.menu_text.insert("1.0", menu)
 
-        # График
         self.current_weight = weight
         self.plot_forecast()
 
@@ -390,16 +383,12 @@ class NutritionSimulator(ctk.CTk):
         weeks = int(weeks_str.split()[0])
         days = weeks * 7
 
-        # Калорийный баланс в день
-        daily_diff = self.target_calories - self.tdee  # отрицательный при дефиците
-
-        # Линейная модель: 7700 ккал ≈ 1 кг
+        daily_diff = self.target_calories - self.tdee
         daily_weight_change = daily_diff / 7700.0
 
         t = np.arange(0, days + 1)
         linear_weight = self.current_weight + daily_weight_change * t
 
-        # Экспоненциальная модель (простая адаптация)
         if abs(daily_weight_change) > 1e-6:
             W0 = self.current_weight
             asymptotic_change = daily_weight_change / 0.02
@@ -407,7 +396,6 @@ class NutritionSimulator(ctk.CTk):
         else:
             exp_weight = np.full_like(t, self.current_weight, dtype=float)
 
-        # График
         self.ax.clear()
         self.ax.set_facecolor("#1e1e1e")
         self.fig.patch.set_facecolor("#2b2b2b")
