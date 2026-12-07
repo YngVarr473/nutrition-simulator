@@ -20,9 +20,7 @@
       --danger: #ef4444;
       --radius: 16px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -31,21 +29,9 @@
       padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
       line-height: 1.45;
     }
-
-    .header {
-      text-align: center;
-      padding: 20px 0 12px;
-    }
-    .header h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-    .header p {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 4px;
-    }
-
+    .header { text-align: center; padding: 20px 0 12px; }
+    .header h1 { font-size: 1.35rem; font-weight: 700; }
+    .header p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
     .card {
       background: var(--card);
       border-radius: var(--radius);
@@ -53,7 +39,6 @@
       margin-bottom: 14px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.25);
     }
-
     .card-title {
       font-size: 0.95rem;
       font-weight: 600;
@@ -62,7 +47,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-
     label {
       display: block;
       font-size: 0.85rem;
@@ -71,7 +55,6 @@
       margin-top: 10px;
     }
     label:first-of-type { margin-top: 0; }
-
     input, select {
       width: 100%;
       padding: 12px 14px;
@@ -84,155 +67,62 @@
       appearance: none;
       -webkit-appearance: none;
     }
-    input:focus, select:focus {
-      border-color: var(--accent);
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .gender {
-      display: flex;
-      gap: 8px;
-    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gender { display: flex; gap: 8px; }
     .gender button {
-      flex: 1;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--card2);
-      background: #0f172a;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
+      flex: 1; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--card2); background: #0f172a;
+      color: var(--muted); font-size: 0.95rem; font-weight: 500;
     }
     .gender button.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
+      background: var(--accent); border-color: var(--accent); color: white;
     }
-
     .btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 14px;
+      width: 100%; padding: 16px; border: none; border-radius: 14px;
       background: linear-gradient(135deg, #3b82f6, #2563eb);
-      color: white;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-top: 8px;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+      color: white; font-size: 1.05rem; font-weight: 600; margin-top: 8px;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
     }
     .btn:active { transform: scale(0.98); opacity: 0.9; }
-
     .results { display: none; }
     .results.show { display: block; }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .stat {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
+      background: #0f172a; border-radius: 12px; padding: 14px; text-align: center;
     }
-    .stat .value {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .stat .label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .stat .value { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+    .stat .label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
     .stat.full { grid-column: 1 / -1; }
     .stat.full .value { color: var(--accent2); }
-
-    .macros {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .macros { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     .macro-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #0f172a;
-      padding: 12px 14px;
-      border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0f172a; padding: 12px 14px; border-radius: 12px;
     }
     .macro-row span:last-child { font-weight: 600; }
-
     .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      display: flex; gap: 6px; margin-bottom: 12px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
     }
     .tab {
-      flex-shrink: 0;
-      padding: 10px 16px;
-      border-radius: 20px;
-      background: #0f172a;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border: none;
-      font-weight: 500;
+      flex-shrink: 0; padding: 10px 16px; border-radius: 20px;
+      background: #0f172a; color: var(--muted); font-size: 0.9rem;
+      border: none; font-weight: 500;
     }
-    .tab.active {
-      background: var(--accent);
-      color: white;
-    }
-
+    .tab.active { background: var(--accent); color: white; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-
     .meal {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      background: #0f172a; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
     }
     .meal-name { font-weight: 600; margin-bottom: 4px; }
     .meal-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
     .meal-macros { font-size: 0.8rem; color: var(--accent2); }
-
-    .chart-wrap {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 12px;
-      overflow: hidden;
-    }
-    canvas {
-      width: 100% !important;
-      height: 220px !important;
-      display: block;
-    }
-
-    .formulas {
-      font-size: 0.85rem;
-      color: var(--muted);
-      white-space: pre-wrap;
-      line-height: 1.5;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.75rem;
-      padding: 20px 0 30px;
-    }
-
+    .chart-wrap { background: #0f172a; border-radius: 12px; padding: 12px; overflow: hidden; }
+    canvas { width: 100% !important; height: 220px !important; display: block; }
+    .formulas { font-size: 0.85rem; color: var(--muted); white-space: pre-wrap; line-height: 1.5; }
+    .footer { text-align: center; color: var(--muted); font-size: 0.75rem; padding: 20px 0 30px; }
     .weeks-select { margin-bottom: 12px; }
   </style>
 </head>
@@ -244,13 +134,11 @@
 
   <div class="card">
     <div class="card-title">Ваши данные</div>
-
     <label>Пол</label>
     <div class="gender">
       <button type="button" class="active" data-gender="m" id="btn-m">Мужской</button>
       <button type="button" data-gender="f" id="btn-f">Женский</button>
     </div>
-
     <div class="row">
       <div>
         <label>Возраст</label>
@@ -261,10 +149,8 @@
         <input type="number" id="height" value="175" inputmode="decimal" />
       </div>
     </div>
-
     <label>Вес, кг</label>
     <input type="number" id="weight" value="70" inputmode="decimal" step="0.1" />
-
     <label>Активность</label>
     <select id="activity">
       <option value="1.2">Сидячий — почти без спорта, работа за компьютером</option>
@@ -273,14 +159,12 @@
       <option value="1.725">Высокая — 6–7 интенсивных тренировок в неделю</option>
       <option value="1.9">Очень высокая — спорт каждый день / 2 раза в день / тяжёлый физ. труд</option>
     </select>
-
     <label>Цель</label>
     <select id="goal">
       <option value="lose">Снижение веса</option>
       <option value="maintain" selected>Поддержание</option>
       <option value="gain">Набор веса</option>
     </select>
-
     <button class="btn" id="calc-btn">Рассчитать</button>
   </div>
 
@@ -301,20 +185,10 @@
           <div class="label">Целевые калории</div>
         </div>
       </div>
-
       <div class="macros">
-        <div class="macro-row">
-          <span>Белки</span>
-          <span id="protein-val">—</span>
-        </div>
-        <div class="macro-row">
-          <span>Жиры</span>
-          <span id="fat-val">—</span>
-        </div>
-        <div class="macro-row">
-          <span>Углеводы</span>
-          <span id="carbs-val">—</span>
-        </div>
+        <div class="macro-row"><span>Белки</span><span id="protein-val">—</span></div>
+        <div class="macro-row"><span>Жиры</span><span id="fat-val">—</span></div>
+        <div class="macro-row"><span>Углеводы</span><span id="carbs-val">—</span></div>
       </div>
     </div>
 
@@ -324,11 +198,7 @@
         <button class="tab" data-tab="chart">Прогноз</button>
         <button class="tab" data-tab="info">Формулы</button>
       </div>
-
-      <div class="tab-content active" id="tab-menu">
-        <div id="menu-list"></div>
-      </div>
-
+      <div class="tab-content active" id="tab-menu"><div id="menu-list"></div></div>
       <div class="tab-content" id="tab-chart">
         <div class="weeks-select">
           <label>Срок прогноза</label>
@@ -338,20 +208,15 @@
             <option value="28" selected>4 недели</option>
           </select>
         </div>
-        <div class="chart-wrap">
-          <canvas id="chart"></canvas>
-        </div>
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
       </div>
-
       <div class="tab-content" id="tab-info">
         <div class="formulas" id="formulas-text"></div>
       </div>
     </div>
   </div>
 
-  <div class="footer">
-    Школьный проект · Миффлин–Сан Жеор
-  </div>
+  <div class="footer">Школьный проект · Миффлин–Сан Жеор</div>
 
   <script>
     let gender = "m";
@@ -393,7 +258,6 @@
 
       let bmr = 10 * weight + 6.25 * height - 5 * age;
       bmr += gender === "m" ? 5 : -161;
-
       const tdee = bmr * activity;
 
       let target;
@@ -404,29 +268,48 @@
       const minCal = gender === "m" ? 1500 : 1200;
       target = Math.max(target, minCal);
 
-      let pR, fR, cR;
-      if (goal === "lose") { pR = 0.30; fR = 0.25; cR = 0.45; }
-      else if (goal === "gain") { pR = 0.25; fR = 0.25; cR = 0.50; }
-      else { pR = 0.25; fR = 0.30; cR = 0.45; }
+      // БЖУ от массы тела
+      let protein, fat;
+      if (goal === "lose") {
+        protein = 2.0 * weight;
+        fat = 0.8 * weight;
+      } else if (goal === "gain") {
+        protein = 1.8 * weight;
+        fat = 1.0 * weight;
+      } else {
+        protein = 1.6 * weight;
+        fat = 1.0 * weight;
+      }
 
-      const protein = (target * pR) / 4;
-      const fat = (target * fR) / 9;
-      const carbs = (target * cR) / 4;
+      let carbs = (target - (protein * 4 + fat * 9)) / 4;
+
+      // Fallback: мало углеводов → снижаем жиры до 0.7 г/кг
+      if (carbs < 50) {
+        fat = 0.7 * weight;
+        carbs = (target - (protein * 4 + fat * 9)) / 4;
+        if (carbs < 0) carbs = 0;
+      }
+
+      const pKcal = protein * 4;
+      const fKcal = fat * 9;
+      const cKcal = carbs * 4;
+      const pPct = target > 0 ? Math.round(pKcal / target * 100) : 0;
+      const fPct = target > 0 ? Math.round(fKcal / target * 100) : 0;
+      const cPct = target > 0 ? Math.round(cKcal / target * 100) : 0;
 
       last = { weight, tdee, target, bmr, protein, fat, carbs, goal };
 
       document.getElementById("bmr-val").textContent = Math.round(bmr);
       document.getElementById("tdee-val").textContent = Math.round(tdee);
       document.getElementById("target-val").textContent = Math.round(target);
-      document.getElementById("protein-val").textContent = `${Math.round(protein)} г (${Math.round(pR * 100)}%)`;
-      document.getElementById("fat-val").textContent = `${Math.round(fat)} г (${Math.round(fR * 100)}%)`;
-      document.getElementById("carbs-val").textContent = `${Math.round(carbs)} г (${Math.round(cR * 100)}%)`;
+      document.getElementById("protein-val").textContent = `${Math.round(protein)} г (${pPct}%)`;
+      document.getElementById("fat-val").textContent = `${Math.round(fat)} г (${fPct}%)`;
+      document.getElementById("carbs-val").textContent = `${Math.round(carbs)} г (${cPct}%)`;
 
       renderMenu(goal, target);
       document.getElementById("formulas-text").textContent = getFormulasText();
       document.getElementById("results").classList.add("show");
       document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
-
       if (document.getElementById("tab-chart").classList.contains("active")) drawChart();
     }
 
@@ -454,27 +337,17 @@
           ["Ужин", "Курица 180 г + паста 100 г + сыр + овощи", 620, 50, 18, 55],
         ]
       };
-
       const base = meals[goal] || meals.maintain;
       const totalCal = base.reduce((s, m) => s + m[2], 0);
       const scale = calories / totalCal;
-
       let html = "";
       let sumC = 0, sumP = 0, sumF = 0, sumCb = 0;
       base.forEach(([name, desc, cal, p, f, c]) => {
         const sc = cal * scale, sp = p * scale, sf = f * scale, scb = c * scale;
         sumC += sc; sumP += sp; sumF += sf; sumCb += scb;
-        html += `
-          <div class="meal">
-            <div class="meal-name">${name}</div>
-            <div class="meal-desc">${desc}</div>
-            <div class="meal-macros">≈ ${Math.round(sc)} ккал · Б ${Math.round(sp)} · Ж ${Math.round(sf)} · У ${Math.round(scb)}</div>
-          </div>`;
+        html += `<div class="meal"><div class="meal-name">${name}</div><div class="meal-desc">${desc}</div><div class="meal-macros">≈ ${Math.round(sc)} ккал · Б ${Math.round(sp)} · Ж ${Math.round(sf)} · У ${Math.round(scb)}</div></div>`;
       });
-      html += `<div class="meal" style="border: 1px solid #3b82f6;">
-        <div class="meal-name">Итого за день</div>
-        <div class="meal-macros">${Math.round(sumC)} ккал · Б ${Math.round(sumP)} г · Ж ${Math.round(sumF)} г · У ${Math.round(sumCb)} г</div>
-      </div>`;
+      html += `<div class="meal" style="border: 1px solid #3b82f6;"><div class="meal-name">Итого за день</div><div class="meal-macros">${Math.round(sumC)} ккал · Б ${Math.round(sumP)} г · Ж ${Math.round(sumF)} г · У ${Math.round(sumCb)} г</div></div>`;
       document.getElementById("menu-list").innerHTML = html;
     }
 
@@ -501,12 +374,15 @@ TDEE = BMR × коэффициент активности
 • Поддержание: TDEE
 • Набор: TDEE + 400
 
+БЖУ от массы тела:
+Белки: похудение 2.0 / поддержание 1.6 / набор 1.8 г/кг
+Жиры: похудение 0.8 / иначе 1.0 г/кг (мин. 0.7)
+Углеводы: (целевые − белки×4 − жиры×9) / 4
+Если углеводов < 50 г → жиры снижаются до 0.7 г/кг
+
 Как считается меню:
 Шаблон рациона под цель масштабируется
 пропорционально под ваши целевые калории.
-
-Макросы (КБЖУ):
-Белки 4 ккал/г, Жиры 9 ккал/г, Углеводы 4 ккал/г
 
 Прогноз веса:
 1 кг ≈ 7700 ккал
@@ -522,14 +398,11 @@ TDEE = BMR × коэффициент активности
       canvas.width = rect.width * dpr;
       canvas.height = 220 * dpr;
       ctx.scale(dpr, dpr);
-
-      const W = rect.width;
-      const H = 220;
+      const W = rect.width, H = 220;
       const pad = { t: 20, r: 16, b: 30, l: 42 };
       const days = +document.getElementById("weeks").value;
       const dailyDiff = last.target - last.tdee;
       const dailyChange = dailyDiff / 7700;
-
       const t = [], linear = [], exp = [];
       for (let d = 0; d <= days; d++) {
         t.push(d);
@@ -537,28 +410,20 @@ TDEE = BMR × коэффициент активности
         const asy = dailyChange / 0.02;
         exp.push(last.weight + asy * (1 - Math.exp(-0.02 * d)));
       }
-
       const allY = [...linear, ...exp];
       let yMin = Math.min(...allY) - 0.5;
       let yMax = Math.max(...allY) + 0.5;
       if (yMax - yMin < 1) { yMin -= 0.5; yMax += 0.5; }
-
       const xScale = (d) => pad.l + (d / days) * (W - pad.l - pad.r);
       const yScale = (v) => pad.t + (1 - (v - yMin) / (yMax - yMin)) * (H - pad.t - pad.b);
-
       ctx.fillStyle = "#0f172a";
       ctx.fillRect(0, 0, W, H);
-
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
         const y = pad.t + (i / 4) * (H - pad.t - pad.b);
         ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
       }
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "11px -apple-system, sans-serif";
-      ctx.textAlign = "right";
+      ctx.fillStyle = "#94a3b8"; ctx.font = "11px -apple-system, sans-serif"; ctx.textAlign = "right";
       for (let i = 0; i <= 4; i++) {
         const v = yMax - (i / 4) * (yMax - yMin);
         const y = pad.t + (i / 4) * (H - pad.t - pad.b);
@@ -568,43 +433,20 @@ TDEE = BMR × коэффициент активности
       ctx.fillText("0", xScale(0), H - 8);
       ctx.fillText(String(days), xScale(days), H - 8);
       ctx.fillText("дни", W / 2, H - 8);
-
-      ctx.strokeStyle = "#3b82f6";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      t.forEach((d, i) => {
-        const x = xScale(d), y = yScale(linear[i]);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
+      ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 2.5; ctx.beginPath();
+      t.forEach((d, i) => { const x = xScale(d), y = yScale(linear[i]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
       ctx.stroke();
-
-      ctx.strokeStyle = "#f97316";
-      ctx.setLineDash([6, 4]);
-      ctx.beginPath();
-      t.forEach((d, i) => {
-        const x = xScale(d), y = yScale(exp[i]);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.strokeStyle = "#64748b";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([2, 3]);
+      ctx.strokeStyle = "#f97316"; ctx.setLineDash([6, 4]); ctx.beginPath();
+      t.forEach((d, i) => { const x = xScale(d), y = yScale(exp[i]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
       const cy = yScale(last.weight);
-      ctx.beginPath(); ctx.moveTo(pad.l, cy); ctx.lineTo(W - pad.r, cy); ctx.stroke();
-      ctx.setLineDash([]);
-
+      ctx.beginPath(); ctx.moveTo(pad.l, cy); ctx.lineTo(W - pad.r, cy); ctx.stroke(); ctx.setLineDash([]);
       ctx.font = "11px -apple-system, sans-serif";
-      ctx.fillStyle = "#3b82f6";
-      ctx.fillRect(pad.l, 6, 12, 3);
-      ctx.fillStyle = "#94a3b8";
-      ctx.textAlign = "left";
-      ctx.fillText("Линейный", pad.l + 16, 11);
-      ctx.fillStyle = "#f97316";
-      ctx.fillRect(pad.l + 90, 6, 12, 3);
-      ctx.fillStyle = "#94a3b8";
-      ctx.fillText("Экспоненц.", pad.l + 106, 11);
+      ctx.fillStyle = "#3b82f6"; ctx.fillRect(pad.l, 6, 12, 3);
+      ctx.fillStyle = "#94a3b8"; ctx.textAlign = "left"; ctx.fillText("Линейный", pad.l + 16, 11);
+      ctx.fillStyle = "#f97316"; ctx.fillRect(pad.l + 90, 6, 12, 3);
+      ctx.fillStyle = "#94a3b8"; ctx.fillText("Экспоненц.", pad.l + 106, 11);
     }
 
     document.getElementById("formulas-text").textContent = getFormulasText();
